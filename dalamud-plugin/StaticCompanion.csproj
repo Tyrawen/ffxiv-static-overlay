@@ -1,0 +1,27 @@
+<Project Sdk="Dalamud.NET.Sdk/12.0.0">
+  <PropertyGroup>
+    <DiscordOverlayOnly Condition="'$(DiscordOverlayOnly)' == ''">false</DiscordOverlayOnly>
+    <AssemblyName Condition="'$(DiscordOverlayOnly)' != 'true'">StaticCompanion</AssemblyName>
+    <AssemblyName Condition="'$(DiscordOverlayOnly)' == 'true'">StaticVoiceOverlay</AssemblyName>
+    <RootNamespace>StaticCompanion</RootNamespace>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.0.0</Version>
+    <Authors>Thyrawen</Authors>
+    <Description>Local Stream Deck bridge (job switcher, active job highlight, window opener) and Discord voice overlay for FFXIV statics.</Description>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(DiscordOverlayOnly)' == 'true'">
+    <DefineConstants>$(DefineConstants);DISCORD_OVERLAY_ONLY</DefineConstants>
+    <Description>Lightweight in-game Discord voice overlay for FFXIV statics.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="static-members.json" Condition="Exists('static-members.json')" LogicalName="StaticCompanion.static-members.json" />
+  </ItemGroup>
+</Project>

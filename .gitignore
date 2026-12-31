@@ -1,0 +1,24 @@
+# .NET / Dalamud
+dalamud-plugin/bin/
+dalamud-plugin/obj/
+dalamud-plugin/static-members.json
+*.user
+*.suo
+
+# Private local-only Stream Deck companion files (not published to GitHub)
+streamdeck-plugin/
+docs/
+dalamud-plugin/StaticCompanion.json
+dalamud-plugin/StreamDeck/
+
+# Node / Stream Deck
+streamdeck-plugin/node_modules/
+streamdeck-plugin/logs/
+streamdeck-plugin/com.staticcompanion.ffxiv.sdPlugin/bin/
+streamdeck-plugin/com.staticcompanion.ffxiv.sdPlugin/logs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/

@@ -1,0 +1,22 @@
+[
+  {
+    "Author": "Thyrawen",
+    "Name": "Static Voice Overlay",
+    "Punchline": "Overlay vocal Discord léger en jeu pour votre static FF14.",
+    "Description": "Affiche en jeu l'icône officielle du job actuel et le pseudo in-game de chaque membre de la static qui parle sur Discord.",
+    "InternalName": "StaticVoiceOverlay",
+    "AssemblyVersion": "1.0.0.0",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 12,
+    "RepoUrl": "https://github.com/Tyrawen/ffxiv-static-overlay",
+    "DownloadLinkInstall": "https://github.com/Tyrawen/ffxiv-static-overlay/releases/latest/download/StaticVoiceOverlay.zip",
+    "DownloadLinkUpdate": "https://github.com/Tyrawen/ffxiv-static-overlay/releases/latest/download/StaticVoiceOverlay.zip",
+    "Tags": [
+      "discord",
+      "voice",
+      "overlay",
+      "static",
+      "jobs"
+    ]
+  }
+]

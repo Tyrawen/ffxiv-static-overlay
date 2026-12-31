@@ -1,0 +1,17 @@
+{
+  "Author": "Thyrawen",
+  "Name": "Static Voice Overlay",
+  "InternalName": "StaticVoiceOverlay",
+  "AssemblyVersion": "1.0.0.0",
+  "Description": "Overlay vocal Discord en jeu pour votre static FF14 (affiche l'icône du job actuel et le pseudo in-game de qui parle).",
+  "Punchline": "Overlay vocal Discord léger en jeu pour votre static FF14.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "",
+  "Tags": [
+    "discord",
+    "voice",
+    "overlay",
+    "static",
+    "jobs"
+  ]
+}
