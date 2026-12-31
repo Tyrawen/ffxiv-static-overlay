@@ -17,10 +17,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 9
+      - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "9.0.x"
+          dotnet-version: "10.0.x"
 
       - name: Download Dalamud Distribution
         shell: pwsh
@@ -55,7 +55,7 @@ jobs:
 
           $ovStage = "dist\stage-overlay"
           New-Item -ItemType Directory -Force -Path $ovStage | Out-Null
-          Copy-Item "dalamud-plugin\bin\Release\net9.0-windows\StaticVoiceOverlay.*" $ovStage -Force
+          Copy-Item "dalamud-plugin\bin\Release\net10.0-windows\StaticVoiceOverlay.*" $ovStage -Force
           Copy-Item "dalamud-plugin\StaticVoiceOverlay.json" $ovStage -Force
           Compress-Archive -Path "$ovStage\*" -DestinationPath "dist\StaticVoiceOverlay.zip" -Force
 
