@@ -25,6 +25,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly IDalamudPluginInterface pluginInterface;
     private readonly ICommandManager commandManager;
     private readonly IClientState clientState;
+    private readonly IObjectTable objectTable;
     private readonly IPartyList partyList;
     private readonly IFramework framework;
     private readonly IPluginLog log;
@@ -45,6 +46,7 @@ public sealed class Plugin : IDalamudPlugin
         IDalamudPluginInterface pluginInterface,
         ICommandManager commandManager,
         IClientState clientState,
+        IObjectTable objectTable,
         IPartyList partyList,
         IFramework framework,
         IPluginLog log,
@@ -53,6 +55,7 @@ public sealed class Plugin : IDalamudPlugin
         this.pluginInterface = pluginInterface;
         this.commandManager = commandManager;
         this.clientState = clientState;
+        this.objectTable = objectTable;
         this.partyList = partyList;
         this.framework = framework;
         this.log = log;
@@ -65,7 +68,7 @@ public sealed class Plugin : IDalamudPlugin
             config.DiscordAccessToken = token;
             SaveConfig();
         });
-        voiceOverlayWindow = new VoiceOverlayWindow(config, discordClient, partyList, clientState, textureProvider);
+        voiceOverlayWindow = new VoiceOverlayWindow(config, discordClient, partyList, clientState, objectTable, textureProvider);
 
 #if !DISCORD_OVERLAY_ONLY
         streamDeckServer = new StreamDeckServer(
@@ -111,7 +114,7 @@ public sealed class Plugin : IDalamudPlugin
     private void OnFrameworkUpdate(IFramework _)
     {
         var loggedIn = clientState.IsLoggedIn;
-        var currentJobId = loggedIn ? clientState.LocalPlayer?.ClassJob.RowId ?? 0 : 0;
+        var currentJobId = loggedIn ? objectTable.LocalPlayer?.ClassJob.RowId ?? 0 : 0;
 
         if (loggedIn != lastLoggedIn || currentJobId != lastJobId)
         {
@@ -124,7 +127,7 @@ public sealed class Plugin : IDalamudPlugin
     private PlayerStatePayload BuildPlayerState()
     {
         var loggedIn = clientState.IsLoggedIn;
-        var player = loggedIn ? clientState.LocalPlayer : null;
+        var player = loggedIn ? objectTable.LocalPlayer : null;
         var jobId = player?.ClassJob.RowId ?? 0;
         var meta = JobCatalog.Jobs.FirstOrDefault(j => j.Id == jobId);
         var role = JobCatalog.GetRoleFromClassJobId(jobId);

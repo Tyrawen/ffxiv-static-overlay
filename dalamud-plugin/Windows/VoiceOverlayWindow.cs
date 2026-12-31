@@ -14,6 +14,7 @@ public sealed class VoiceOverlayWindow : Window
     private readonly DiscordRpcClient discord;
     private readonly IPartyList partyList;
     private readonly IClientState clientState;
+    private readonly IObjectTable objectTable;
     private readonly ITextureProvider textureProvider;
 
     public bool PreviewMode { get; set; }
@@ -25,6 +26,7 @@ public sealed class VoiceOverlayWindow : Window
         DiscordRpcClient discord,
         IPartyList partyList,
         IClientState clientState,
+        IObjectTable objectTable,
         ITextureProvider textureProvider)
         : base("Static Companion Voice Overlay##StaticCompanionVoiceOverlay",
             ImGuiWindowFlags.NoTitleBar |
@@ -37,6 +39,7 @@ public sealed class VoiceOverlayWindow : Window
         this.discord = discord;
         this.partyList = partyList;
         this.clientState = clientState;
+        this.objectTable = objectTable;
         this.textureProvider = textureProvider;
 
         RespectCloseHotkey = false;
@@ -128,7 +131,7 @@ public sealed class VoiceOverlayWindow : Window
             uint classJobId = 0;
             if (mapping != null && !string.IsNullOrWhiteSpace(mapping.CharacterName))
             {
-                var localPlayer = clientState.LocalPlayer;
+                var localPlayer = objectTable.LocalPlayer;
                 if (localPlayer != null && string.Equals(localPlayer.Name.TextValue, mapping.CharacterName, StringComparison.OrdinalIgnoreCase))
                 {
                     classJobId = localPlayer.ClassJob.RowId;
