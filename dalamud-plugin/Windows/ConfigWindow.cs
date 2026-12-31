@@ -2,7 +2,7 @@ using System.Numerics;
 using System.Text.Json;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
-using ImGuiNET;
+using Dalamud.Bindings.ImGui;
 using StaticCompanion.Discord;
 #if !DISCORD_OVERLAY_ONLY
 using StaticCompanion.StreamDeck;

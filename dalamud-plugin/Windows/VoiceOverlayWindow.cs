@@ -2,7 +2,7 @@ using System.Numerics;
 using Dalamud.Interface.Textures;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
-using ImGuiNET;
+using Dalamud.Bindings.ImGui;
 using StaticCompanion.Discord;
 using StaticCompanion.Services;
 
@@ -186,7 +186,7 @@ public sealed class VoiceOverlayWindow : Window
                 if (tex.TryGetWrap(out var wrap, out _))
                 {
                     var tint = isSpeaking ? Vector4.One : new Vector4(0.75f, 0.75f, 0.75f, 0.75f);
-                    drawList.AddImage(wrap.ImGuiHandle, iconPos, iconPos + new Vector2(iconSize, iconSize), Vector2.Zero, Vector2.One, ImGui.ColorConvertFloat4ToU32(tint));
+                    drawList.AddImage(wrap.Handle, iconPos, iconPos + new Vector2(iconSize, iconSize), Vector2.Zero, Vector2.One, ImGui.ColorConvertFloat4ToU32(tint));
                 }
             }
 
