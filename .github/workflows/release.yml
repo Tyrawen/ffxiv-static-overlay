@@ -55,7 +55,11 @@ jobs:
 
           $ovStage = "dist\stage-overlay"
           New-Item -ItemType Directory -Force -Path $ovStage | Out-Null
-          Copy-Item "dalamud-plugin\bin\Release\net10.0-windows\StaticVoiceOverlay.*" $ovStage -Force
+          $builtFiles = Get-ChildItem -Path "dalamud-plugin\bin" -Filter "StaticVoiceOverlay.*" -Recurse -File
+          if (-not $builtFiles) {
+            throw "No StaticVoiceOverlay.* build artifacts found under dalamud-plugin\bin"
+          }
+          $builtFiles | Copy-Item -Destination $ovStage -Force
           Copy-Item "dalamud-plugin\StaticVoiceOverlay.json" $ovStage -Force
           Compress-Archive -Path "$ovStage\*" -DestinationPath "dist\StaticVoiceOverlay.zip" -Force
 
