@@ -22,6 +22,16 @@ jobs:
         with:
           dotnet-version: "9.0.x"
 
+      - name: Download Dalamud Distribution
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://goatcorp.github.io/dalamud-distrib/latest.zip" -OutFile "dalamud-latest.zip"
+          New-Item -ItemType Directory -Force -Path "./dalamud-sdk" | Out-Null
+          Expand-Archive -Force "dalamud-latest.zip" "./dalamud-sdk"
+          $dalamudDevPath = (Resolve-Path "./dalamud-sdk").Path
+          echo "DALAMUD_HOME=$dalamudDevPath" >> $env:GITHUB_ENV
+          Write-Host "Using DALAMUD_HOME=$dalamudDevPath"
+
       - name: Inject private static members list
         shell: pwsh
         env:
