@@ -128,10 +128,18 @@ public sealed class VoiceOverlayWindow : Window
             uint classJobId = 0;
             if (mapping != null && !string.IsNullOrWhiteSpace(mapping.CharacterName))
             {
-                var partyMember = partyList.FirstOrDefault(p =>
-                    string.Equals(p.Name.TextValue, mapping.CharacterName, StringComparison.OrdinalIgnoreCase));
-                if (partyMember != null)
-                    classJobId = partyMember.ClassJob.RowId;
+                var localPlayer = clientState.LocalPlayer;
+                if (localPlayer != null && string.Equals(localPlayer.Name.TextValue, mapping.CharacterName, StringComparison.OrdinalIgnoreCase))
+                {
+                    classJobId = localPlayer.ClassJob.RowId;
+                }
+                else
+                {
+                    var partyMember = partyList.FirstOrDefault(p =>
+                        string.Equals(p.Name.TextValue, mapping.CharacterName, StringComparison.OrdinalIgnoreCase));
+                    if (partyMember != null)
+                        classJobId = partyMember.ClassJob.RowId;
+                }
             }
 
             entries.Add(new DisplayEntry(displayName, classJobId, member.IsSpeaking));
