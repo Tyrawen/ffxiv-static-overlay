@@ -5,7 +5,7 @@
     "Punchline": "Overlay vocal Discord léger en jeu pour votre static FF14.",
     "Description": "Affiche en jeu l'icône officielle du job actuel et le pseudo in-game de chaque membre de la static qui parle sur Discord.",
     "InternalName": "StaticVoiceOverlay",
-    "AssemblyVersion": "1.0.0.0",
+    "AssemblyVersion": "1.0.1.0",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
     "RepoUrl": "https://github.com/Tyrawen/ffxiv-static-overlay",
