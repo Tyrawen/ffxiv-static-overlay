@@ -52,6 +52,7 @@ public sealed class Configuration : IPluginConfiguration
         }
     }
 
+    [Newtonsoft.Json.JsonProperty(ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace)]
     public List<StaticMemberMapping> MemberMappings { get; set; } = CreateDefaultMembers();
 }
 
